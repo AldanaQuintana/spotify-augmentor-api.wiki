@@ -17,6 +17,6 @@ When receiving a "tracks played" message, the tracks are stored in the database.
 
 ## Database
 
-The database is a MongoDB. The flexibility of the schema is good for a service like this one, because it can scale quickly if new requirements arise. Besides, it is very natural when working with non relational databases to store pre-aggregated data. This means that we can run in background processes that do different calculations for a specific set of data, store the results, and browse them with no time penalty.
+The database is a MongoDB. The flexibility of the schema is good for a service like this one, because it can scale quickly if new requirements arise. Besides, it is very natural when working with non relational databases to store pre-aggregated data. This means that we can run background processes that do different calculations for a specific set of data, store the results, and browse them with no time penalty.
 
-The information of the top 10 tracks is stored in buckets inside a collection named `top_10`. The buckets store the starting time (from), the end time (to), and the tracks. This design pattern (the bucket pattern) is ideal for this because this way we can retrieve the results quickly, without having to create storage-consuming indexes or doing time-consuming calculations.
+The information of the top 10 tracks is stored in buckets inside a collection named `top_10`. The buckets store the starting time (`from`), the end time (`to`), and the tracks. The bucket pattern is ideal for this because this way we can retrieve the results quickly, without having to create storage-consuming indexes or doing time-consuming calculations.
